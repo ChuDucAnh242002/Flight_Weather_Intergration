@@ -2,6 +2,19 @@
 
 A JavaFX desktop app for searching commercial flights and viewing weather forecasts for the departure and arrival airports. Flight search and airport/weather details are retrieved from online services, so an internet connection and available API service are required.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    user([User]) --> app[JavaFX desktop app]
+    app <-->|flight search and results| serp[SerpApi<br/>Google Flights]
+    app -->|airport lookup| ninjas[API Ninjas<br/>airport data]
+    ninjas -->|airport coordinates| weather[OpenWeatherMap<br/>forecasts]
+    weather -->|weather data| app
+    app <-->|favorites, recent searches, preferences| settings[(settings.json)]
+    app -->|flight and weather results| user
+```
+
 ## Features
 
 - Search one-way and round-trip flights by departure and arrival airport.
